@@ -1,102 +1,76 @@
-# Python Homework Template
+# Algorithm Homework
 
-A clean and well-configured Python project template for homework assignments. This template includes automatic code formatting, linting, and a virtual environment setup.
+This project contains two tasks implemented with standard Python data structures.
 
-## Features
+## How to Start
 
-- 🎨 **Black** code formatter (auto-format on save)
-- 🔍 **Pylint** for code quality checks
-- 📦 Virtual environment support
-- ⚙️ Pre-configured VS Code settings
-- 📝 Clean project structure
+On Windows, it is better to use **cmd** or **PowerShell**.
 
-## Initial Setup
-
-### ⚠️ Important: Use cmd or PowerShell on Windows (NOT bash)
-
-If you're on Windows, open **cmd** or **PowerShell** terminal (not Git Bash), as bash often doesn't have access to Python/pip.
-
-### 1. Create Virtual Environment
+### 1. Create a virtual environment
 
 ```cmd
 python -m venv .venv
 ```
 
-### 2. Activate Virtual Environment
-
-**Windows (cmd or PowerShell):**
+### 2. Activate the environment
 
 ```cmd
 .venv\Scripts\activate
 ```
 
-**Mac/Linux:**
+After activation, `(.venv)` should appear in the command prompt.
 
-```bash
-source .venv/bin/activate
-```
-
-✅ **Success indicator:** You should see `(.venv)` at the beginning of your terminal prompt after activation.
-
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```cmd
 pip install -r requirements.txt
 ```
 
-## Usage
+### 4. Run the required file
 
-### Working on Assignments
-
-1. Open this project in VS Code
-2. Ensure your virtual environment is activated
-3. Create task files for your homework:
-    - `task_1.py`
-    - `task_2.py`
-    - `task_3.py`
-    - etc.
-
-### Auto-Formatting
-
-Code formatting is configured to run automatically on save:
-
-- Uses **Black** formatter
-- Max line length: 88 characters
-- Tab size: 4 spaces
-
-Simply write your code and save the file - it will be formatted automatically!
-
-### Code Quality
-
-Pylint is configured to check your code quality. VS Code will show warnings and suggestions as you code.
-
-## Project Structure
-
-```
-simple-py-hw-template/
-├── .venv/              # Virtual environment (not tracked in git)
-├── .vscode/
-│   └── settings.json   # VS Code configuration
-├── .gitignore          # Git ignore rules
-├── .pylintrc           # Pylint configuration
-├── requirements.txt    # Python dependencies
-├── README.md           # This file
-└── task_*.py          # Your homework files
+```cmd
+python task_1.py
 ```
 
-## Notes
+or
 
-- The `.venv/` directory is included in `.gitignore` and will not be committed to git
-- Always activate your virtual environment before working on assignments
-- All dependencies are installed locally in the virtual environment
-  (or `black task_1.py` for specific file)
+```cmd
+python task_2.py
+```
 
-## Tips
+## Task Descriptions
 
-- Run `pip list` to see installed packages
-- Run `black .` to manually format all Python files
-- Run `pylint task_1.py` to manually check a specific file
+### Task 1: Request Processing Simulation
 
----
+The [task_1.py](task_1.py) file simulates a service center that processes requests using a queue (`queue.Queue`).
 
-Happy coding! 🚀
+What the program does:
+
+- creates new requests with random data;
+- adds them to the queue;
+- processes several requests per cycle;
+- shows how many requests remain in the queue;
+- temporarily pauses incoming requests if the queue becomes too large.
+
+The program runs continuously until the user stops it with `Ctrl+C`.
+
+### Task 2: Palindrome Checker
+
+The [task_2.py](task_2.py) file checks whether a string is a palindrome using `collections.deque`.
+
+What the program does:
+
+- normalizes text by ignoring case and spaces;
+- compares characters from the beginning and the end of the string;
+- returns `True` if the string is a palindrome and `False` otherwise;
+- works in interactive mode until the user types `exit` or presses `Ctrl+C`.
+
+## Run Examples
+
+```cmd
+python task_1.py
+```
+
+```cmd
+python task_2.py
+```
